@@ -1,40 +1,108 @@
-# Momentum: complete kit (Parts 01-15)
+# Momentum 3.0
 
-Written against the handbook. NOT compiled or run by the author (no Flutter SDK was available), so your first `flutter analyze` / `flutter test` / `flutter run` is the real verification. Paste any error and it will be fixed.
+> Start with 10 minutes. Protect your focus. Return stronger tomorrow.
 
-## Install into D:\Momentum_Prjct\momentum
-1. Copy `lib\`, `test\`, `assets\`, `integration_test\` and `docs\` into the project (replace existing files). Also copy `firestore.rules` and `firestore.indexes.json` to the project root.
-2. `flutter pub add shared_preferences sqflite path`
-3. In `pubspec.yaml` register the assets (under `flutter:`) and add the integration test package:
+Momentum is a psychology-adapted Android focus and study companion designed for students. It combines supportive coaching, focused study sessions, distraction protection, and motivating progress visualizations.
 
-       flutter:
-         uses-material-design: true
-         assets:
-           - assets/brand/
-       dev_dependencies:
-         integration_test:
-           sdk: flutter
+Momentum never uses shame, guilt, fear, or unhealthy comparison. It helps users begin small, recover after difficult days, and build self-trust through consistent action.
 
-4. `flutter pub get`, `flutter analyze`, `flutter test`, `flutter run`.
-5. Existing Part 05 installs upgrade automatically (database migrations v2 and v3).
+## Highlights
 
-## What is in each part
-| Part | What you get |
-|---|---|
-| 06 Timer | Persistent session engine: pause (max 2), resume, restart recovery, completes exactly once, 5/15-minute breaks |
-| 07 Contract | Quick start (1 tap) or a contract: task, intention, 10/15/25/35/50/custom minutes, if-then plan |
-| 08 Psychology | Optional check-in with deterministic suggestions, supportive copy catalog, calm return screen |
-| 09 Progress | Real daily minutes, weekly recap, optional points/milestones/streak (all switchable), reflection |
-| 10 Recovery | Kind early-end screen with a smaller restart, Fresh Start after 3 idle days |
-| 11 Protection | Gateway + safe no-op default + accurate status screens. NO native app blocking (see docs/protection-feasibility.md) |
-| 12 Browser | Browser-free pledge + an honest capability table. No incognito detection is claimed |
-| 13 Accounts/sync | Auth, consent, outbox sync, export, deletion. App works without a backend; Firebase files are in `firebase_optional/` |
-| 14 Rooms | Invite-only rooms, shared timer, host controls, report. Visible only when a backend exists and you are signed in |
-| 15 Release | Integration test, release checklist, privacy summary, signing steps |
+- Energy Playground visual design
+- Mood-adaptive Home screen
+- 10-minute Quick Start
+- 25-minute Pomodoro sessions
+- Custom focus sessions
+- Subjects, tasks, and study plans
+- Focus audio and ambient study sounds
+- User-selected app blocking
+- Per-app daily limits and timed blocks
+- Psychological distraction redirects
+- Weekly progress charts and focus insights
+- Interactive Dopamine Map
+- Recovery and Fresh Start experiences
+- Solo focus and invite-only Focus Rooms
+- Offline-first local storage
 
-## Be aware of
-- Parts 11-14 depend on things only you can do: Android permission review, a Firebase project, moderation. Read `docs/protection-feasibility.md` and `docs/firebase_setup.md` first.
-- The Firebase adapter code and `firestore.rules` are untested; test them with the Firebase emulator before real users.
-- SQLite code (`LocalSessionRepository`, `LocalSyncOutbox`, migrations) is only exercised on a device or emulator. Unit tests use in-memory fakes.
-- Pause limit of 2 per session comes from the brochure. Change `FocusSession.maxPauses` if you prefer.
-- `assets/brand/logo.png` is a placeholder. Replace it before release.
+## Energy Playground
+
+Momentum 3.0 uses a bright and emotionally warm design system featuring:
+
+- Plus Jakarta Sans for interface text
+- JetBrains Mono for timer digits
+- Cream and lavender backgrounds
+- Violet, blue, green, coral, yellow, and pink accents
+- Rounded cards, soft shadows, gradients, and supportive animations
+
+## Dopamine Map
+
+The Dopamine Map is a motivational visualization of attention and behavioral momentum.
+
+It represents:
+
+- Focus Energy
+- Momentum Flow
+- Distraction Gravity
+- Recovery Strength
+- Reward Sparks
+- Subject Strength
+- Focus Zones
+
+It is not a medical measurement of dopamine.
+
+## Distraction protection
+
+Momentum can provide:
+
+- Installed-app selection
+- Usage-based app suggestions
+- Daily app limits
+- Timed app blocks
+- Focus-session blocking
+- Psychological redirect screens
+- Browser shielding during focus
+
+Android Usage Access and Accessibility permissions are optional and must be enabled by the user.
+
+Momentum does not read, store, or transmit browsing content or browsing history. Private browser tabs cannot be detected reliably, so the browser application can be shielded during focus instead.
+
+## Privacy
+
+- Tasks and sessions are stored locally by default.
+- No account is required for offline use.
+- No browsing content is collected.
+- Permissions are explained before they are requested.
+- Cloud synchronization and online rooms are optional.
+
+See [docs/privacy.md](docs/privacy.md) for more information.
+
+## Installation
+
+1. Open the [Releases](https://github.com/Darshan-RA/Momentum/releases) page.
+2. Download `Momentum-3.0-Android.apk`.
+3. Open the APK on an Android device.
+4. Allow installation from the selected browser or file manager if Android requests it.
+5. Install and open Momentum.
+
+Android 7.0 or later is recommended.
+
+The current APK is intended for direct sideloading and testing. A production upload key and Play App Signing will be required for a Google Play release.
+
+## Development
+
+Momentum is built with Flutter and includes native Android integrations.
+
+### Requirements
+
+- Flutter SDK
+- Android Studio or Android SDK
+- Java Development Kit
+- Android device or emulator
+
+### Run locally
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
