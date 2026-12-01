@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_limit_name">Momentum app limits</string>
+    <string name="app_limit_description">Detects when selected apps open and returns to Home during a block. Uses app names only and never reads screen content.</string>
+</resources>

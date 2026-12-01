@@ -1,0 +1,4 @@
+# Release secrets: never commit these
+android/key.properties
+*.jks
+*.keystore
